@@ -1,0 +1,49 @@
+name: Lig verisini al ve yayınla
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "43 4 * * *" # Türkiye saatiyle 07.43
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: yayin
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: TFF Ankara'dan lig verisini al
+        run: |
+          if python3 lig.py > yeni.json 2> uyari.txt && [ ! -s uyari.txt ]; then mv yeni.json lig.json
+          else echo "::warning::Lig verisi alınamadı, eski veri kaldı"; cat uyari.txt; rm -f yeni.json; fi
+          rm -f uyari.txt
+      - name: Değişikliği kaydet
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lig.json
+          git diff --cached --quiet || (git commit -m "Lig verisi güncellendi" && git push)
+      - name: Site yayını açık mı
+        id: p
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent 2> /dev/null; then echo "acik=1" >> "$GITHUB_OUTPUT"
+          else echo "::notice::GitHub Pages henüz açık değil, yayın adımı atlandı"; fi
+      - if: steps.p.outputs.acik
+        run: mkdir site && cp -r index.html config.js bulut.js sw.js manifest.webmanifest lig.json *.png lib fonts site/
+      - if: steps.p.outputs.acik
+        uses: actions/configure-pages@v5
+      - if: steps.p.outputs.acik
+        uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: d
+        if: steps.p.outputs.acik
+        uses: actions/deploy-pages@v4
