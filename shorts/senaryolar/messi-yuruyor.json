@@ -1,0 +1,18 @@
+{
+  "ad": "messi-yuruyor",
+  "youtube": {
+    "baslik": "Messi neden yürüyor? 👀 Bunu antrenmanda dene #shorts",
+    "aciklama": "Messi, Aralık 2017'deki El Clásico'nun %83'ünü yürüyerek geçirdi (El Periódico analizi). Eski hocası Valverde'ye göre ilk dakikalarda rakip savunmayı inceliyor.\n\nDuvar pası + omuz kontrolü: 3 set x 10 tekrar.\n1) Pası duvara at\n2) Top dönerken iki omzuna bak\n3) İlk dokunuşu boşluğa al\n\nTop gelmeden önce sen kaç kere bakıyorsun? Yoruma yaz 👇\n\nAnimasyon özgündür; oyuncularla bağlantısı veya onayı yoktur.\n\n#futbol #futbolantrenmanı #messi",
+    "etiketler": ["messi", "futbol antrenmanı", "futbol", "çocuk futbolu", "duvar pası", "oyun görüşü", "bireysel antrenman"]
+  },
+  "sahneler": [
+    { "tip": "yuruyus", "sure": 4.2, "ust": "Messi bu maçın", "dev": "%83'ünü", "baslik": "yürüyerek geçirdi", "alt": "El Clásico, Aralık 2017", "ses": "Messi bu maçın yüzde seksen üçünü yürüyerek geçirdi." },
+    { "tip": "tarama", "sure": 4.6, "baslik": "Ama boş durmuyordu", "alt": "Hocası Valverde: İlk dakikalarda rakip savunmayı inceliyor", "ses": "Ama boş durmuyordu. Hocasına göre, ilk dakikalarda rakip savunmayı inceliyordu." },
+    { "tip": "bosluk", "sure": 3.4, "baslik": "Önce bak, sonra oyna", "alt": "Boş alanı top gelmeden bul", "ses": "Yani boş alanı, top gelmeden önce buluyor." },
+    { "tip": "duvar1", "sure": 2.8, "no": "1", "baslik": "Pası duvara at", "ses": "Sen de dene. Bir: pası duvara at." },
+    { "tip": "duvar2", "sure": 3.6, "no": "2", "baslik": "Top dönerken iki omzuna bak", "ses": "İki: top dönerken iki omzunun arkasına bak." },
+    { "tip": "duvar3", "sure": 3.0, "no": "3", "baslik": "İlk dokunuşu boşluğa al", "ses": "Üç: ilk dokunuşu boşluğa al." },
+    { "tip": "arkadas", "sure": 3.8, "baslik": "Zorlaştır: kaç parmak?", "alt": "Arkadaşın arkanda göstersin · 3 x 10 tekrar", "ses": "Zorlaştırmak için, arkadaşın arkanda parmak göstersin. Kaç tane gördün?" },
+    { "tip": "yuruyusSon", "sure": 3.8, "baslik": "Top gelmeden sen kaç kere bakıyorsun?", "alt": "Yoruma yaz", "ses": "Top gelmeden önce, sen kaç kere bakıyorsun? Yoruma yaz." }
+  ]
+}
